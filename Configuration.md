@@ -9,3 +9,6 @@ status:
 ```
 
 ## Lang
+Values : en or fr <br/>
+Default : en <br/>
+Description : Define language of lang file <br/>
