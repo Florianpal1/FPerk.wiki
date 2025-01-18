@@ -22,3 +22,20 @@ Description : Define the status of a perk <br/>
 Values : String <br/>
 Default : &cDisabled <br/>
 Description : Define the status of a perk <br/>
+
+
+# Database.yml
+
+## For SQLite
+    database:
+      type: SQLite
+      url: "jdbc:sqlite:database.db"
+      user: "root"
+      password: ""
+
+## For Mysql
+    database:
+      type: MySQL
+      url: "jdbc:mysql://localhost:3306/test"
+      user: "root"
+      password: ""
