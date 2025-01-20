@@ -13,12 +13,12 @@ Values : en or fr <br/>
 Default : en <br/>
 Description : Define language of lang file <br/>
 
-## Status.activated
+## Status.enabled
 Values : String <br/>
 Default : &2Enabled <br/>
 Description : Define the status of a perk <br/>
 
-## Status.desactived
+## Status.disabled
 Values : String <br/>
 Default : &cDisabled <br/>
 Description : Define the status of a perk <br/>
