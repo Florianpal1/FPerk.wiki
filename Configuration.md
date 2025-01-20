@@ -58,3 +58,29 @@ Example
 
 ```
 
+# skill.yml
+
+Example 
+```
+  "heal":
+    displayName:
+     - "Heal" # DisplayName/Description in gui
+    type: EFFECT # type of skill
+    effect: "instant_heal" # effect only if is EFFECT type
+    level: 1 # level, only on effect
+```
+
+type availiable : 
+- FLY
+- KEEP_INVENTORY
+- KEEP_EXPERIENCE
+- EFFECT
+- PACIFICATION # mobs no longer attack the player
+- ANTI_PHANTOM # phantom no longer attack the player
+- FLY_SPEED # add fly speed. need fly
+- AUTO_SMELT # Auto smelt ore
+- ANTI_KNOCKBACK # No knockback
+- CURE_EFFECT # remove all negative effect
+- SECOND_CHANCE # totem
+- BROKEN_FALL # Remove fall damage
+- VACCUM # sucks up items around the player
