@@ -4,8 +4,8 @@
 lang: "en"
 
 status:
-  activated: "&2Enabled"
-  desactived: "&cDisabled"
+  enabled: "&2Enabled"
+  disabled: "&cDisabled"
 ```
 
 ## Lang
