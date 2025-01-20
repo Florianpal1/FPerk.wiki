@@ -70,7 +70,7 @@ Example
     level: 1 # level, only on effect
 ```
 
-type availiable : 
+type available: 
 - FLY
 - KEEP_INVENTORY
 - KEEP_EXPERIENCE
