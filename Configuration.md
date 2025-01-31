@@ -47,7 +47,7 @@ Example
   "fly":
     displayName: "Fly" # DisplayName in gui
     material: "ELYTRA" # Item in gui
-    competences: # Competences
+    skills: # Competences
       - "fly" 
     delais: 500 # In MilliSeconds, Time between each activation
     ignoreDelais: true # Ignore time between earch activation
