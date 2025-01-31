@@ -71,10 +71,10 @@ Example
 ```
 
 type available: 
-- FLY
-- KEEP_INVENTORY
-- KEEP_EXPERIENCE
-- EFFECT
+- FLY # keep fly
+- KEEP_INVENTORY # keep inventory
+- KEEP_EXPERIENCE # keep experience
+- EFFECT # add effect to player
 - PACIFICATION # mobs no longer attack the player
 - ANTI_PHANTOM # phantom no longer attack the player
 - FLY_SPEED # add fly speed. need fly
