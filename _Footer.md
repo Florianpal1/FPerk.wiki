@@ -1,0 +1,1 @@
+Documentation for **FPerk 1.2.6** — [Repository](https://github.com/Florianpal1/FPerk) · [Modrinth](https://modrinth.com/plugin/fperk) · [Issues](https://github.com/Florianpal1/FPerk/issues) · GPL-3.0

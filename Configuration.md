@@ -1,6 +1,35 @@
-# Config.yml
+# Configuration
 
-```
+FPerk splits its configuration across several files, one page each:
+
+| File | Contents |
+|---|---|
+| `config.yml` | Language and status labels — **this page** |
+| `perk.yml` | The perks players toggle → [[Perks]] |
+| `skill.yml` | The behaviours perks are made of → [[Skills]] |
+| `gui/mainGui.yml` | Layout of the `/perk` menu → [[GUI Customization]] |
+| `lang_<code>.yml` | Messages → [[Messages and Translations]] |
+| `database.yml` | Storage backend → [[Database]] |
+
+## What `/perk admin reload` actually reloads
+
+| File | Reloaded | Notes |
+|---|---|---|
+| `config.yml` | Yes | |
+| `perk.yml` | Yes | |
+| `skill.yml` | Yes | |
+| `gui/mainGui.yml` | Yes | Menus already open keep the old layout until reopened. |
+| `lang_<code>.yml` | **No** | The message file is read once at startup. Restart to apply. |
+| `database.yml` | **No** | The connection is opened at startup. Restart to apply. |
+
+Registered skill types are *not* affected by a reload: addons keep their handlers, and a perk whose
+`type` no longer resolves is logged and ignored rather than breaking the reload.
+
+---
+
+# `config.yml`
+
+```yaml
 lang: "en"
 
 status:
@@ -8,79 +37,32 @@ status:
   disabled: "&cDisabled"
 ```
 
-## Lang
-Values : en or fr <br/>
-Default : en <br/>
-Description : Define language of lang file <br/>
+## `lang`
 
-## Status.enabled
-Values : String <br/>
-Default : &2Enabled <br/>
-Description : Define the status of a perk <br/>
+| | |
+|---|---|
+| **Type** | String |
+| **Default** | `en` |
+| **Shipped values** | `en`, `fr` |
 
-## Status.disabled
-Values : String <br/>
-Default : &cDisabled <br/>
-Description : Define the status of a perk <br/>
+Selects the message file. `lang: "fr"` makes FPerk load `lang_fr.yml`, extracting it from the jar on
+first start if it is missing.
 
+Any other value works too, provided you create `lang_<value>.yml` in `plugins/FPerk/` yourself — the
+jar only contains `en` and `fr`, so nothing can be extracted for an unknown code. See
+[[Messages and Translations]].
 
-# Database.yml
+Changing this value requires a **server restart**, not a reload.
 
-## For SQLite
-    database:
-      type: SQLite
-      url: "jdbc:sqlite:database.db"
-      user: "root"
-      password: ""
+## `status.enabled` / `status.disabled`
 
-## For Mysql
-    database:
-      type: MySQL
-      url: "jdbc:mysql://localhost:3306/test"
-      user: "root"
-      password: ""
+| | |
+|---|---|
+| **Type** | String, colour codes supported |
+| **Defaults** | `&2Enabled` / `&cDisabled` |
 
-# perk.yml
+The two labels substituted into the `{IsEnabled}` placeholder of a perk's lore in the GUI. A perk with
+no stored state for the player counts as disabled.
 
-Example 
-```
-  "fly":
-    displayName: "Fly" # DisplayName in gui
-    material: "ELYTRA" # Item in gui
-    skills: # Skills (see skill.yml)
-      - "fly" 
-    delais: 500 # In MilliSeconds, Time between each activation
-    ignoreDelais: true # Ignore time between earch activation
-    time: 500 # In MilliSeconds # activation time
-    persistant: false # Ignore time
-    permission: "fperk.fly" # Permission
-    bannedWorld: []
-
-```
-
-# skill.yml
-
-Example 
-```
-  "heal":
-    displayName:
-     - "Heal" # DisplayName/Description in gui
-    type: EFFECT # type of skill
-    effect: "instant_heal" # effect only if is EFFECT type
-    level: 1 # level, only on effect
-```
-
-type available: 
-- FLY # keep fly
-- KEEP_INVENTORY # keep inventory
-- KEEP_EXPERIENCE # keep experience
-- EFFECT # add effect to player
-- PACIFICATION # mobs no longer attack the player
-- ANTI_PHANTOM # phantom no longer attack the player
-- FLY_SPEED # add fly speed. need fly
-- AUTO_SMELT # Auto smelt ore
-- ANTI_KNOCKBACK # No knockback
-- CURE_EFFECT # remove all negative effect
-- SECOND_CHANCE # totem
-- BROKEN_FALL # Remove fall damage
-- VACCUM # sucks up items around the player
+Both `&`-codes and `{#RRGGBB}` hex colours are supported — see
+[[Messages and Translations|Messages-and-Translations#colours]].
